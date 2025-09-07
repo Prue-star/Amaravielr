@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amaravielr | Contemporary Cantonese Dining</title>
+  <meta name="description" content="Modern Cantonese cuisine, dim sum artistry and dramatic design in the heart of London.">
+  <meta name="theme-color" content="#0e0d0b">
+  <meta property="og:title" content="Amaravielr — Contemporary Cantonese Dining">
+  <meta property="og:description" content="Dim sum, signatures and cocktails in an elegant, immersive space.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="Our%20approach%20.jpg">
+  <meta property="og:url" content="https://amaravielr.example.com/">
+  <meta name="color-scheme" content="dark light">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Marcellus&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Leaflet (live map) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <!-- Preload hero video poster + sources (best effort) -->
+  <link rel="preload" as="image" href="Our%20approach%20.jpg">
+  <link rel="preload" as="video" href="Wok vid.mov" type="video/quicktime">
+
+  <style>
+    :root{
+      --bg:#0e0d0b; --bg-soft:#151310; --card:#16130f; --text:#faf9f7;
+      --muted:#e7e3dc; --gold:#cfb27a; --accent:#e4572e; --ok:#22c55e; --line:rgba(207,178,122,.28);
+      --brand:#c5a46d; --brand-2:#b89354;
+    }
+    html,body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;line-height:1.65;scroll-behavior:smooth}
+    h1,h2,h3,h4{font-family:"Marcellus","Playfair Display",Georgia,serif;letter-spacing:.3px}
+    .display-title{font-family:"Playfair Display",serif}
+    a{color:var(--gold);text-decoration:none}
+    a:hover{color:#f7dfa9;text-decoration:underline}
+    .text-muted{color:var(--muted)!important}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+    /* Topbar + Navbar */
+    .topbar{position:sticky;top:0;z-index:1100;background:rgba(14,13,11,.96);backdrop-filter:blur(8px);border-bottom:1px solid #1b1916}
+    .topbar .btn-reserve{background:linear-gradient(135deg,var(--brand),#e7c995);border:0;color:#1d1a16}
+    .topbar .btn-reserve:hover{filter:brightness(.95)}
+    .navbar{background:rgba(14,13,11,.90);backdrop-filter:blur(10px)}
+    .navbar .nav-link{letter-spacing:.4px}
+
+    .btn-brand{background:linear-gradient(135deg,var(--brand),#e7c995);color:#1f1b16;border:0}
+    .btn-brand:hover{filter:brightness(.95);color:#161310}
+    .btn-outline-brand{border-color:var(--gold);color:var(--gold)}
+    .btn-outline-brand:hover{background:var(--gold);color:#161310}
+
+    /* Reveal on scroll */
+    [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+    .visible{opacity:1;transform:none}
+
+    /* HERO */
+    .hero{position:relative;min-height:92vh;display:grid;place-items:center;text-align:center;overflow:hidden}
+    .hero video,.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.45) saturate(1.08)}
+    .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(1100px 480px at 50% 18%,rgba(0,0,0,.12),rgba(0,0,0,.78))}
+    .hero>.content{position:relative;z-index:2;max-width:980px;padding:2rem 1.5rem}
+    .hero .kicker{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-weight:600}
+    .hero h1{line-height:1.05}
+
+    /* Sections */
+    .section{padding:4.5rem 0;background:var(--bg)}
+    .section.alt{background:var(--bg-soft)}
+    .card.bg-dark{background:linear-gradient(180deg,var(--card),#120f0c);border:1px solid var(--line)}
+    .shadow-soft{box-shadow:0 12px 28px rgba(0,0,0,.3)}
+
+    /* Promo tiles (Hakkasan-style) */
+    .promo{position:relative;border-radius:1rem;overflow:hidden;border:1px solid var(--line)}
+    .promo img{width:100%;height:320px;object-fit:cover;filter:brightness(.78);transition:transform .6s ease}
+    .promo:hover img{transform:scale(1.05)}
+    .promo .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.65))}
+    .promo .copy{position:absolute;left:0;right:0;bottom:0;padding:1.25rem}
+
+    /* Menu (text-only, two-column like Hakkasan) */
+    .menu-head{display:flex;justify-content:space-between;align-items:end;gap:1rem}
+    .menu-head h2{margin:0}
+    .menu-list{--gap:14px}
+    .menu-list .group{margin:2.25rem 0}
+    .menu-list .group-title{color:var(--text);font-family:"Marcellus",serif;letter-spacing:.4px}
+    .menu-list .items{display:grid;grid-template-columns:1fr;gap:var(--gap)}
+    @media (min-width: 768px){.menu-list .items{grid-template-columns:1fr 1fr;gap:18px 40px}}
+    .menu-item{break-inside:avoid}
+    .menu-item .line{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline}
+    .menu-item .leader{border-bottom:1px dotted rgba(231,227,220,.55);transform:translateY(-2px)}
+    .menu-item .name{font-weight:600}
+    .menu-item .desc{color:var(--muted);font-size:.98rem;margin-top:.25rem}
+    .menu-item .meta{margin-top:.4rem}
+    .price{font-weight:700;letter-spacing:.3px;color:var(--gold)}
+    .badge-tag{border:1px solid var(--line);color:var(--text);background:transparent;padding:.1rem .45rem;border-radius:999px;font-size:.75rem}
+    .badge-allergen{border:1px dashed #6b7280;color:#e8e6e3;background:transparent;padding:.1rem .4rem;border-radius:.45rem;font-size:.7rem}
+    body:not(.show-allergens) .badge-allergen{display:none}
+
+    .divider{height:1px;background:linear-gradient(to right,transparent,rgba(207,178,122,.55),transparent);border:0;margin:2rem 0}
+
+    /* Stories */
+    .story-card{border:1px solid var(--line);border-radius:1rem;overflow:hidden;background:#12100d}
+    .story-card img{height:180px;width:100%;object-fit:cover}
+
+    /* Accolades */
+    .accolades{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.75rem}
+    .accolades .ac{border:1px solid var(--line);border-radius:.75rem;padding:.75rem .9rem;background:#12100d}
+
+    /* Gallery */
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.75rem}
+    .gallery-grid a{display:block;overflow:hidden;border-radius:.75rem;border:1px solid var(--line);background:#12100d}
+    .gallery-grid img{width:100%;height:220px;object-fit:cover;transition:transform .5s ease}
+    .gallery-grid a:hover img{transform:scale(1.05)}
+
+    /* Quick actions */
+    .quick-actions{position:fixed;right:1rem;bottom:1rem;z-index:1080;display:flex;flex-direction:column;gap:.5rem}
+
+    /* Map */
+    .leaflet-map{height:420px} /* realistic color (no grayscale) */
+
+    /* PRINT only */
+    @media print{.no-print{display:none!important}}
+  </style>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+</head>
+<body>
+  <!-- TOPBAR -->
+  <div class="topbar py-2 border-bottom border-dark">
+    <div class="container d-flex flex-wrap align-items-center gap-3 justify-content-between">
+      <div class="d-flex align-items-center gap-2 small text-muted">
+        <i class="bi bi-geo-alt"></i>
+        <span>27 Amaravielr Street, London W1</span>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-sm btn-reserve" href="#reserve" data-bs-toggle="modal" data-bs-target="#reserveModal"><i class="bi bi-calendar2-check me-1"></i> Reservations</a>
+        <a class="btn btn-sm btn-outline-brand" href="#gallery"><i class="bi bi-camera me-1"></i> Gallery</a>
+        <a class="btn btn-sm btn-outline-brand" href="#events"><i class="bi bi-people me-1"></i> Events</a>
+        <a class="btn btn-sm btn-outline-brand" href="#menu"><i class="bi bi-journal-text me-1"></i> Menus</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top border-bottom border-dark">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <i class="bi bi-stars text-warning fs-4"></i><span>Amaravielr</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#promos">Highlights</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#stories">Stories</a></li>
+          <li class="nav-item"><a class="nav-link" href="#accolades">Accolades</a></li>
+          <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="#location">Location</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="d-flex gap-2 ms-lg-3">
+          <button class="btn btn-sm btn-outline-brand" data-bs-toggle="modal" data-bs-target="#reserveModal"><i class="bi bi-calendar-check me-1"></i> Book</button>
+          <button class="btn btn-sm btn-brand" id="downloadMenuTop" title="Download Menu as PDF"><i class="bi bi-download me-1"></i> Menu PDF</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO (video background) -->
+  <header id="home" class="hero">
+    <video id="heroVideo" playsinline autoplay muted loop poster="Our%20approach%20.jpg">
+      <source src="Wok vid.mov" type="video/mp4">
+      <source src="Wok vid.mov" type="video/quicktime">
+    </video>
+    <div class="content" data-reveal>
+      <div class="kicker mb-2">Contemporary Cantonese • London</div>
+      <h1 class="display-4 fw-bold display-title">World-class cuisine. Dramatic design.</h1>
+      <p class="lead text-muted">Dim sum artistry, wok-fired signatures, and an elevated bar programme.</p>
+      <div class="d-flex gap-2 justify-content-center mt-3 flex-wrap">
+        <button class="btn btn-brand btn-lg shadow-soft" data-bs-toggle="modal" data-bs-target="#reserveModal">Reserve now</button>
+        <a href="#promos" class="btn btn-outline-brand btn-lg">Seasonal highlights</a>
+        <button class="btn btn-outline-brand btn-lg" id="downloadMenuHero"><i class="bi bi-download me-1"></i> Menu (PDF)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="section alt">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6" data-reveal>
+          <img src="Our%20approach%20.jpg" class="img-fluid rounded-4 shadow-soft" alt="Refined Cantonese dish, plated" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221000%22 height=%22800%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%2216130f%22/%3E%3C/svg%3E'">
+        </div>
+        <div class="col-lg-6" data-reveal>
+          <span class="kicker">Our approach</span>
+          <h2 class="mt-2">Precision, heat, and balance.</h2>
+          <p class="text-muted">We celebrate Cantonese technique with a London accent: meticulous dim sum, wok hei, and seasonal produce. Quiet luxury on the plate; generous hospitality in the room.</p>
+          <div class="d-flex gap-3 mt-3 flex-wrap">
+            <div><i class="bi bi-fire me-1 text-danger"></i>Wok-fired</div>
+            <div><i class="bi bi-egg-fried me-1 text-warning"></i>Dim sum artistry</div>
+            <div><i class="bi bi-droplet-half me-1 text-info"></i>Seasonal seafood</div>
+          </div>
+        </div>
+      </div>
+      <hr class="divider">
+      <div class="row g-4" data-reveal>
+        <div class="col-12"><h3 class="mb-0">Tonight's Highlights</h3><div class="text-muted">Ask your server for the chef's recommendations.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMOS -->
+  <section id="promos" class="section">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+        <div>
+          <span class="kicker">Featured</span>
+          <h2 class="mt-2 mb-0">Elevate your evening</h2>
+        </div>
+        <div class="d-flex gap-2">
+          <a class="btn btn-sm btn-outline-brand" href="#reserve" data-bs-toggle="modal" data-bs-target="#reserveModal"><i class="bi bi-calendar2-check me-1"></i> Book</a>
+          <a class="btn btn-sm btn-outline-brand" href="#menu"><i class="bi bi-journal-text me-1"></i> Menus</a>
+        </div>
+      </div>
+      <div class="row g-3" id="promosRow" data-reveal></div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="section alt">
+    <div class="container">
+      <div class="menu-head mb-3">
+        <div>
+          <span class="kicker">Menus</span>
+          <h2 class="mt-2 mb-0">À la carte &amp; drinks</h2>
+        </div>
+        <div class="d-flex gap-2 align-items-center">
+          <button id="downloadMenu" class="btn btn-sm btn-brand"><i class="bi bi-download me-1"></i> Download PDF</button>
+          <button id="printMenu" class="btn btn-sm btn-outline-brand"><i class="bi bi-file-earmark-text me-1"></i> Print</button>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+        <div class="menu-filters d-flex gap-2 flex-wrap" id="foodFilters">
+          <button class="btn btn-sm btn-outline-light active" data-filter="all">All</button>
+          <button class="btn btn-sm btn-outline-light" data-filter="spicy"><i class="bi bi-fire me-1"></i>Spicy</button>
+          <button class="btn btn-sm btn-outline-light" data-filter="veg"><i class="bi bi-egg-fried me-1"></i>Vegetarian</button>
+          <button class="btn btn-sm btn-outline-light" data-filter="gf">Gluten-free</button>
+        </div>
+        <div class="ms-auto d-flex align-items-center gap-2">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="toggleAllergens">
+            <label class="form-check-label" for="toggleAllergens">Show allergens</label>
+          </div>
+          <button class="btn btn-sm btn-outline-brand" data-bs-toggle="modal" data-bs-target="#allergenModal"><i class="bi bi-info-circle me-1"></i> Legend</button>
+        </div>
+      </div>
+
+      <ul class="nav nav-pills mb-3" id="menuTabs" role="tablist">
+        <li class="nav-item" role="presentation"><button class="nav-link active" id="food-tab" data-bs-toggle="pill" data-bs-target="#food" type="button" role="tab">Food</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" id="drinks-tab" data-bs-toggle="pill" data-bs-target="#drinks" type="button" role="tab">Drinks</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" id="desserts-tab" data-bs-toggle="pill" data-bs-target="#desserts" type="button" role="tab">Desserts</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" id="lunch-tab" data-bs-toggle="pill" data-bs-target="#lunch" type="button" role="tab">Lunch Prix-Fixe</button></li>
+      </ul>
+
+      <div class="tab-content menu-list" id="menuTabContent">
+        <div class="tab-pane fade show active" id="food" role="tabpanel" aria-labelledby="food-tab">
+          <div id="foodGroupsWrap" data-reveal></div>
+        </div>
+        <div class="tab-pane fade" id="drinks" role="tabpanel" aria-labelledby="drinks-tab">
+          <div id="drinksGroups" data-reveal></div>
+        </div>
+        <div class="tab-pane fade" id="desserts" role="tabpanel" aria-labelledby="desserts-tab">
+          <div class="group"><h3 class="group-title">Desserts</h3><div class="items" id="dessertsList" data-reveal></div></div>
+        </div>
+        <div class="tab-pane fade" id="lunch" role="tabpanel" aria-labelledby="lunch-tab">
+          <div class="group"><h3 class="group-title">Lunch Prix-Fixe</h3><div class="items" id="lunchList" data-reveal></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORIES -->
+  <section id="stories" class="section">
+    <div class="container">
+      <span class="kicker">Stories</span>
+      <h2 class="mt-2">On the blog</h2>
+      <div class="row g-3" id="storiesRow" data-reveal></div>
+    </div>
+  </section>
+
+  <!-- ACCOLADES / PRESS QUOTE -->
+  <section id="accolades" class="section alt">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-6" data-reveal>
+          <span class="kicker">Accolades</span>
+          <h2 class="mt-2">Honours & recognition</h2>
+          <div class="accolades" id="accoladesWrap"></div>
+        </div>
+        <div class="col-lg-6" data-reveal>
+          <div class="card bg-dark border-0 shadow-soft p-4 h-100">
+            <i class="bi bi-quote fs-1 text-warning"></i>
+            <p class="lead mb-1">“Both London locations hold a star for their sophisticated, smart and decidedly seductive approach to modern Cantonese cooking.”</p>
+            <div class="text-muted">— London Evening Chronicle</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS / GROUP DINING -->
+  <section id="events" class="section">
+    <div class="container">
+      <span class="kicker">Private dining &amp; beyond</span>
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+        <h2 class="mt-2 mb-0">Events &amp; Group Dining</h2>
+        <a class="btn btn-outline-brand btn-sm" href="#contact"><i class="bi bi-envelope me-1"></i> Enquire</a>
+      </div>
+      <div class="row g-3" data-reveal>
+        <div class="col-md-4">
+          <div class="card bg-dark h-100 border-0 shadow-soft">
+            <img src="Jaderoom2.png" class="card-img-top" alt="Jade private dining room" loading="lazy" onerror="this.closest('.card').style.display='none'">
+            <div class="card-body"><h5 class="card-title">The Jade Room</h5><p class="card-text text-muted">Seats up to 12 with bespoke tasting menus and pairings.</p></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card bg-dark h-100 border-0 shadow-soft">
+            <img src="catering 2.png" class="card-img-top" alt="Gourmet catering spread" loading="lazy" onerror="this.src='catering%202.png'">
+            <div class="card-body"><h5 class="card-title">Catering</h5><p class="card-text text-muted">Weddings, launches, studio shoots — precise, elegant service.</p></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card bg-dark h-100 border-0 shadow-soft">
+            <img src="Wine%20%26%20Champagne.png" class="card-img-top" alt="Wine and Champagne selection" loading="lazy" onerror="this.src='wine%20wed2.png'">
+            <div class="card-body"><h5 class="card-title">Wine & Champagne</h5><p class="card-text text-muted">Curated list with grower Champagne and old-world favourites.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-3" data-reveal>
+        <a href="#" class="btn btn-outline-brand btn-sm"><i class="bi bi-vr me-1"></i> 360° Tour</a>
+        <a href="#" class="btn btn-outline-brand btn-sm"><i class="bi bi-gift me-1"></i> Gift Cards</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="section alt">
+    <div class="container">
+      <span class="kicker">In the moment</span>
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-2">
+        <h2 class="mt-2 mb-0">Gallery</h2>
+        <button class="btn btn-sm btn-outline-brand" data-bs-toggle="modal" data-bs-target="#creditsModal"><i class="bi bi-info-circle me-1"></i> Image sources</button>
+      </div>
+      <div class="gallery-grid mt-3" id="galleryGrid" data-reveal></div>
+    </div>
+  </section>
+
+  <!-- LOCATION & HOURS -->
+  <section id="location" class="section">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6" data-reveal>
+          <span class="kicker">Find us</span>
+          <h2 class="mt-2">Hours &amp; Location</h2>
+          <div class="mt-3 hours">
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+              <span class="badge" id="openNow">Open today</span>
+              <span class="text-muted" id="todayHours">—</span>
+            </div>
+            <ul class="list-unstyled small text-muted mb-3">
+              <li>Mon–Thu: 12:00–22:30</li>
+              <li>Fri–Sat: 12:00–23:30</li>
+              <li>Sun: 12:00–21:30</li>
+            </ul>
+            <address class="mb-2">27 Amaravielr Street, London W1, UK</address>
+            <div class="small text-muted">Phone: <a href="tel:+442079460123" class="link-light">+44 20 7946 0123</a> • Email: <a href="mailto:hello@amaravielr.example.com" class="link-light">hello@amaravielr.example.com</a></div>
+            <div class="small text-muted mt-2">Dress code: smart — no sportswear, hoods worn up, hats or flip flops.</div>
+            <div class="small text-muted">Allergen chart: <a class="link-warning" href="#" data-bs-toggle="modal" data-bs-target="#allergenModal">view</a></div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-reveal>
+          <div id="map" class="leaflet-map rounded-4 shadow-soft overflow-hidden" aria-label="Live map to Amaravielr, London"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section alt">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6" data-reveal>
+          <span class="kicker">Say hello</span>
+          <h2 class="mt-2">Contact us</h2>
+          <form class="mt-3" id="contactForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6"><label for="cName" class="form-label">Name</label><input type="text" id="cName" class="form-control bg-dark text-light" required><div class="invalid-feedback">Please enter your name.</div></div>
+              <div class="col-md-6"><label for="cEmail" class="form-label">Email</label><input type="email" id="cEmail" class="form-control bg-dark text-light" required><div class="invalid-feedback">Valid email required.</div></div>
+              <div class="col-12"><label for="cMsg" class="form-label">Message</label><textarea id="cMsg" rows="4" class="form-control bg-dark text-light" required></textarea><div class="invalid-feedback">Please enter a message.</div></div>
+              <div class="col-12 d-flex gap-2"><button class="btn btn-brand" type="submit"><i class="bi bi-send me-1"></i> Send</button><small class="text-muted align-self-center">We reply within 24 hours.</small></div>
+            </div>
+          </form>
+        </div>
+        <div class="col-lg-6" data-reveal>
+          <div class="card bg-dark border-0 shadow-soft">
+            <div class="card-body">
+              <h5 class="card-title">Join our newsletter</h5>
+              <p class="text-muted">Menu drops, events and exclusive offers.</p>
+              <form id="newsletterForm" class="row g-2" novalidate>
+                <div class="col-12 col-sm-8"><label for="nEmail" class="visually-hidden">Email</label><input type="email" id="nEmail" class="form-control bg-dark text-light" placeholder="you@example.com" required><div class="invalid-feedback">Enter a valid email.</div></div>
+                <div class="col-12 col-sm-4 d-grid"><button class="btn btn-outline-brand" type="submit">Subscribe</button></div>
+              </form>
+              <hr class="divider">
+              <div class="small text-muted">Careers: <a href="mailto:careers@amaravielr.example.com" class="link-light">careers@amaravielr.example.com</a><br>Media: <a href="mailto:press@amaravielr.example.com" class="link-light">press@amaravielr.example.com</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5 class="mb-3">Amaravielr</h5>
+          <p class="text-muted small">Modern Cantonese — a celebration of craft and comfort.</p>
+          <div class="d-flex gap-3 fs-5">
+            <a class="link-light" href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a class="link-light" href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+            <a class="link-light" href="#" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-uppercase text-muted">Quick links</h6>
+          <ul class="list-unstyled small">
+            <li><a class="link-light" href="#menu">Menu</a></li>
+            <li><a class="link-light" href="#promos">Highlights</a></li>
+            <li><a class="link-light" href="#events">Events</a></li>
+            <li><a class="link-light" href="#contact">Contact</a></li>
+            <li><a class="link-light" href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-uppercase text-muted">Hours</h6>
+          <div class="small text-muted">Mon–Thu: 12:00–22:30<br>Fri–Sat: 12:00–23:30<br>Sun: 12:00–21:30</div>
+        </div>
+      </div>
+      <div class="text-center small text-muted mt-4">© <span id="year"></span> Amaravielr. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Floating quick actions -->
+  <div class="quick-actions no-print">
+    <button class="btn btn-brand btn-sm" id="qaMenuPdf" title="Download Menu PDF"><i class="bi bi-download me-1"></i> Menu PDF</button>
+    <button class="btn btn-outline-brand btn-sm" id="qaOffersPdf" title="Download Offers PDF"><i class="bi bi-ticket-perforated me-1"></i> Offers PDF</button>
+  </div>
+
+  <!-- RESERVATION MODAL -->
+  <div class="modal fade" id="reserveModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-light border border-warning-subtle">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-calendar-check me-2 text-warning"></i>Book a Table</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="reserveForm" novalidate>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12"><label for="rName" class="form-label">Name</label><input type="text" id="rName" class="form-control bg-dark text-light" required><div class="invalid-feedback">Name is required.</div></div>
+              <div class="col-md-6"><label for="rEmail" class="form-label">Email</label><input type="email" id="rEmail" class="form-control bg-dark text-light" required><div class="invalid-feedback">Valid email required.</div></div>
+              <div class="col-md-6"><label for="rPhone" class="form-label">Phone</label><input type="tel" id="rPhone" class="form-control bg-dark text-light" required><div class="invalid-feedback">Phone is required.</div></div>
+              <div class="col-md-6"><label for="rDate" class="form-label">Date</label><input type="date" id="rDate" class="form-control bg-dark text-light" required><div class="invalid-feedback">Pick a date.</div></div>
+              <div class="col-md-6"><label for="rTime" class="form-label">Time</label><input type="time" id="rTime" class="form-control bg-dark text-light" required><div class="invalid-feedback">Choose a time.</div></div>
+              <div class="col-12"><label for="rGuests" class="form-label">Guests</label>
+                <select id="rGuests" class="form-select bg-dark text-light" required>
+                  <option value="" selected disabled>Choose…</option>
+                  <option>1</option><option>2</option><option>3</option><option>4</option>
+                  <option>5</option><option>6</option><option>7</option><option>8+</option>
+                </select>
+                <div class="invalid-feedback">Select guests.</div>
+              </div>
+              <div class="col-12"><label for="rNotes" class="form-label">Notes (allergies, occasion)</label><textarea id="rNotes" class="form-control bg-dark text-light" rows="3"></textarea></div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close</button><button class="btn btn-brand" type="submit">Request booking</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVACY MODAL -->
+  <div class="modal fade" id="privacyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content bg-dark text-light border border-warning-subtle">
+        <div class="modal-header"><h5 class="modal-title"><i class="bi bi-shield-lock me-2 text-warning"></i>Privacy &amp; Cookies</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body small text-muted">We use a single cookie to remember dismissals of popups. No tracking. For reservations/contact, your data is used only to respond.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALLERGEN LEGEND MODAL -->
+  <div class="modal fade" id="allergenModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-light border border-warning-subtle">
+        <div class="modal-header"><h5 class="modal-title"><i class="bi bi-asterisk me-2 text-warning"></i>Allergen legend</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body small text-muted">
+          <div class="row g-2">
+            <div class="col-6">Dairy • <code>dairy</code></div>
+            <div class="col-6">Gluten • <code>gluten</code></div>
+            <div class="col-6">Nuts • <code>nuts</code></div>
+            <div class="col-6">Shellfish • <code>shellfish</code></div>
+            <div class="col-6">Fish • <code>fish</code></div>
+            <div class="col-6">Egg • <code>egg</code></div>
+            <div class="col-6">Soy • <code>soy</code></div>
+            <div class="col-6">Sulphites • <code>sulphites</code></div>
+            <div class="col-6">Alcohol • <code>alcohol</code></div>
+          </div>
+          <hr class="divider">
+          Please inform us of any allergies. We cook in a kitchen that handles all major allergens.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE CREDITS MODAL -->
+  <div class="modal fade" id="creditsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content bg-dark text-light border border-warning-subtle">
+        <div class="modal-header"><h5 class="modal-title"><i class="bi bi-asterisk me-2 text-warning"></i>Image Sources</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body small text-muted">
+          All images/videos loaded from your local folder (filenames with spaces encoded).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX (for gallery) -->
+  <div class="modal fade" id="lightbox" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content bg-dark border-0">
+        <div class="modal-body p-0">
+          <img id="lightboxImg" class="w-100" alt="Gallery item" style="max-height:85vh;object-fit:contain;background:#0b0a09">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COOKIE TOAST -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index:1080;">
+    <div id="cookieToast" class="toast text-bg-dark border border-warning-subtle" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-body d-flex align-items-center gap-3">
+        <i class="bi bi-cookie fs-4 text-warning"></i>
+        <div class="small">We use basic cookies for functionality. <a class="link-warning" href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Learn more</a>.</div>
+        <button type="button" class="btn btn-sm btn-brand" data-bs-dismiss="toast">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== DATA =====
+    const MENU_DATA = {
+      promos: [
+        { title: 'An Iconic Pairing', cta: 'Book Now', ctaId: 'reserveModal', copy: 'Whole Peking duck with curated Champagne pairing — elegant, indulgent, unmistakably Amaravielr.', img: 'iconic%20pairing.png' },
+        { title: 'Uncorked Wednesdays', cta: 'Reserve', ctaId: 'reserveModal', copy: 'Hand-selected wines at refined prices every Wednesday. Perfect with Cantonese classics.', img: 'wine%20wed.png' },
+        { title: 'Savour the Season', cta: 'View Menu', link: '#menu', copy: 'Vibrant new dishes and cocktails inspired by the brightness of the season.', img: 'savour%20the%20season.png' },
+        { title: 'Signature Brunch', cta: 'Reserve', ctaId: 'reserveModal', copy: 'Weekends 12–6pm • curated Cantonese flavours with cocktails from £8.', img: 'brunch%201.png' },
+      ],
+      foodGroups: [
+        { title: 'Small Eats', items: [
+          { name: 'Edamame, sea salt', price: 6, desc: 'Warm pods with flaky salt.', tags:['veg','gf'], allergens:['soy'] },
+          { name: 'Crispy silken tofu', price: 10, desc: 'Sichuan pepper, garlic, soy floss.', tags:['veg'], allergens:['soy','gluten'] },
+          { name: 'Black truffle prawn toast', price: 16, desc: 'Youtiao, truffle mayo, sesame.', allergens:['shellfish','gluten','egg'] },
+          { name: 'Salt & chilli squid', price: 14, desc: 'Crisp calamari, chilli, spring onion.', allergens:['shellfish','gluten'] },
+          { name: 'Duck lettuce wraps', price: 15, desc: 'Cucumber, spring onion, hoisin.', allergens:['gluten','soy'] },
+          { name: 'Wagyu beef dumplings', price: 12, desc: 'Black vinegar glaze.', allergens:['gluten'] },
+        ]},
+        { title: 'Dim Sum', items: [
+          { name: 'Har gau', price: 12, desc: 'Crystal prawn dumplings.', allergens:['shellfish','gluten'] },
+          { name: 'Wild mushroom & truffle dumpling', price: 10, desc: 'Crystal skin, chive oil.', tags:['veg'], allergens:['gluten'] },
+          { name: 'XO scallop & prawn shui mai', price: 14, desc: 'XO chilli, tobiko.', allergens:['shellfish','gluten'] },
+          { name: 'Steamed selection', price: 42, desc: 'Chef’s choice of six.', allergens:['shellfish','gluten','fish'] },
+          { name: 'Supreme platter', price: 58, desc: 'Oscietra caviar, seven-spice Dover sole, scallop & prawn shui mai.', allergens:['shellfish','gluten','fish'] },
+        ]},
+        { title: 'Signature Dishes', items: [
+          { name: 'Cantonese five-spice duck salad', price: 22, desc: 'Pomelo, pine nut, crispy shallot.', allergens:['nuts'] },
+          { name: 'Char-siu Iberico pork ribs', price: 26, desc: 'Jasmine honey, pickled chilli.', allergens:['gluten','soy'] },
+          { name: 'Black pepper rib-eye', price: 32, desc: 'Wok-seared with onions & garlic.', allergens:['gluten','soy'] },
+          { name: 'Caramelised miso sea bass', price: 34, desc: 'Baby pak choi, ginger soy.', allergens:['fish','soy'] },
+          { name: 'Whole Peking duck (2 courses)', price: 95, desc: 'Pancakes, cucumber, spring onion; duck & ginger fried rice.', allergens:['gluten','soy'] },
+        ]},
+        { title: 'Seafood', items: [
+          { name: 'Line-caught sea bass', price: 27, desc: 'Fennel, beurre blanc, dill oil.', tags:['gf'], allergens:['fish','dairy'] },
+          { name: 'Wok-fried prawns, XO sauce', price: 24, desc: 'Crispy garlic, chilli.', allergens:['shellfish','soy'] },
+          { name: 'Seared scallops', price: 26, desc: 'Cauliflower purée, brown butter.', tags:['gf'], allergens:['dairy','shellfish'] },
+          { name: 'Steamed Dover sole', price: 38, desc: 'Seven spices, spring onion & ginger.', tags:['gf'], allergens:['fish'] },
+          { name: 'Lobster with chilli & garlic', price: 45, desc: 'Wok-tossed in aromatics.', allergens:['shellfish'] },
+        ]},
+        { title: 'Meat & Poultry', items: [
+          { name: 'Dry-aged beef fillet', price: 34, desc: 'Truffle jus, charred shallot, potato mille-feuille.', tags:['gf'], allergens:['dairy'] },
+          { name: 'Roast duck — half', price: 36, desc: 'Classic Cantonese glaze.', allergens:['gluten','soy'] },
+          { name: 'Mongolian lamb cutlets', price: 32, desc: 'Spring onion, cumin, chilli.', allergens:['soy'] },
+          { name: 'Sweet & sour Berkshire pork', price: 24, desc: 'Pineapple, peppers, black vinegar.', allergens:['gluten','soy'] },
+        ]},
+        { title: 'Vegetable & Tofu', items: [
+          { name: 'Stir-fried green beans', price: 12, desc: 'Black garlic sauce.', tags:['veg'], allergens:['soy'] },
+          { name: 'Baby pak choi', price: 12, desc: 'Garlic, ginger, oyster sauce.', allergens:['fish','soy'] },
+          { name: 'Mapo tofu', price: 14, desc: 'Sichuan pepper, chilli oil.', tags:['vegan','spicy'], allergens:['soy'] },
+          { name: 'Wild mushrooms with truffle', price: 18, desc: 'Chive oil, crispy shallot.', tags:['veg'], allergens:['dairy'] },
+          { name: 'Asparagus with black beans', price: 16, desc: 'Red pepper, black bean.', tags:['veg'], allergens:['soy'] },
+        ]},
+        { title: 'Noodles & Rice', items: [
+          { name: 'Hakka noodles', price: 20, desc: 'Shimeji mushroom, beansprout.', allergens:['gluten','soy'] },
+          { name: 'Rib-eye beef ho fun', price: 26, desc: 'Beansprout, fried enoki.', allergens:['gluten','soy'] },
+          { name: 'Golden fried rice with prawns', price: 26, desc: 'Bell pepper, pineapple, chilli.', allergens:['shellfish','egg'] },
+          { name: 'Steamed jasmine rice', price: 8, desc: 'Fragrant long grain.', tags:['veg','gf'] },
+          { name: 'Spring onion & egg fried rice', price: 15, desc: 'Wok-tossed, aromatic oil.', allergens:['egg'] },
+          { name: 'Singapore vermicelli', price: 18, desc: 'Curry spice, peppers, beansprout.', tags:['spicy'], allergens:['soy'] },
+        ]}
+      ],
+      drinks: [
+        { category: 'Signature Cocktails', items: [
+          { name: 'Amaravielr Martini', price: 14, desc: 'Gin or vodka, dry vermouth, Amalfi lemon.', allergens:['alcohol','sulphites'] },
+          { name: 'Pear & Sage Gimlet', price: 13, desc: 'House pear cordial, fresh lime, sage.', allergens:['alcohol'] },
+          { name: 'Lychee & Jasmine Spritz', price: 13, desc: 'Lychee, jasmine tea, sparkling wine.', allergens:['alcohol','sulphites'] },
+          { name: 'Smoked Maple Old Fashioned', price: 13, desc: 'Bourbon, maple, Angostura, smoke.', allergens:['alcohol'] },
+          { name: 'Yuzu Margarita', price: 13, desc: 'Yuzu, agave, sea salt.', allergens:['alcohol'] },
+          { name: 'Ginger Negroni', price: 12, desc: 'Gin, Campari, ginger vermouth.', allergens:['alcohol'] },
+          { name: 'Plum Highball', price: 12, desc: 'Umeshu, soda, citrus oils.', allergens:['alcohol','sulphites'] },
+          { name: 'White Dragon', price: 12, desc: 'Coconut, pandan, rum.', allergens:['alcohol'] },
+        ]},
+        { category: 'Classics', items: [
+          { name: 'French 75', price: 13, desc: 'Gin, lemon, Champagne.', allergens:['alcohol','sulphites'] },
+          { name: 'Negroni', price: 12, desc: 'Gin, Campari, vermouth.', allergens:['alcohol'] },
+          { name: 'Old Fashioned', price: 12, desc: 'Bourbon, bitters, orange.', allergens:['alcohol'] },
+          { name: 'Mojito', price: 11, desc: 'Rum, lime, mint, soda.', allergens:['alcohol'] },
+          { name: 'Whisky Sour', price: 12, desc: 'Whisky, citrus, foamer.', allergens:['alcohol','egg'] },
+          { name: 'Espresso Martini', price: 12, desc: 'Vodka, coffee, vanilla.', allergens:['alcohol'] },
+        ]},
+        { category: 'Champagne & Sparkling', items: [
+          { name: 'Grower Champagne Brut NV', price: 16, desc: 'By the glass.', allergens:['alcohol','sulphites'] },
+          { name: 'Grower Champagne Rosé NV', price: 18, desc: 'By the glass.', allergens:['alcohol','sulphites'] },
+          { name: 'English Sparkling Brut', price: 12, desc: 'By the glass.', allergens:['alcohol','sulphites'] },
+          { name: 'Prosecco DOC', price: 9, desc: 'By the glass.', allergens:['alcohol','sulphites'] },
+        ]},
+        { category: 'White Wine (125ml)', items: [
+          { name: 'Chablis, Burgundy', price: 13, desc: 'Citrus, chalk, saline.', allergens:['alcohol','sulphites'] },
+          { name: 'Riesling, Mosel', price: 12, desc: 'Lime, slate, off-dry.', allergens:['alcohol','sulphites'] },
+          { name: 'Albariño, Rías Baixas', price: 11, desc: 'Peach, saline, fresh.', allergens:['alcohol','sulphites'] },
+          { name: 'Chenin Blanc, Stellenbosch', price: 10, desc: 'Pear, quince, honeycomb.', allergens:['alcohol','sulphites'] },
+        ]},
+        { category: 'Red Wine (125ml)', items: [
+          { name: 'Rioja Crianza', price: 12, desc: 'Red cherry, vanilla, spice.', allergens:['alcohol','sulphites'] },
+          { name: 'Pinot Noir, Marlborough', price: 12, desc: 'Cherry, spice, silk.', allergens:['alcohol','sulphites'] },
+          { name: 'GSM Blend, Rhône', price: 11, desc: 'Dark fruit, pepper.', allergens:['alcohol','sulphites'] },
+          { name: 'Malbec, Mendoza', price: 11, desc: 'Plum, violets, cocoa.', allergens:['alcohol','sulphites'] },
+        ]},
+        { category: 'Sake (75ml)', items: [
+          { name: 'Junmai Ginjo', price: 9, desc: 'Melon, anise, silk.', allergens:['alcohol'] },
+          { name: 'Daiginjo', price: 12, desc: 'Pear, rice flower.', allergens:['alcohol'] },
+        ]},
+        { category: 'Beer & Cider', items: [
+          { name: 'Pilsner 330ml', price: 6, desc: 'Crisp, clean, refreshing.', allergens:['alcohol','gluten'] },
+          { name: 'IPA 330ml', price: 6, desc: 'Hoppy, citrus, bitter.', allergens:['alcohol','gluten'] },
+          { name: 'Dry Cider 330ml', price: 6, desc: 'Apple, bone-dry.', allergens:['alcohol','sulphites'] },
+        ]},
+        { category: 'Zero-Proof', items: [
+          { name: 'Elderflower Tonic', price: 6, desc: 'Elderflower, tonic, mint.' },
+          { name: 'Citrus Spritz', price: 6, desc: 'Citrus, soda, herb oil.' },
+          { name: 'No-Groni', price: 7, desc: 'Non-alcoholic bitter blend.' },
+          { name: 'Jasmine Iced Tea', price: 5, desc: 'Lightly sweetened, lemon.' },
+        ]}
+      ],
+      desserts: [
+        { name: 'Valrhona Chocolate Crémeux', price: 9, desc: 'Salted caramel, cacao nib.', allergens:['dairy'] },
+        { name: 'Jasmine Panna Cotta', price: 8, desc: 'Compressed fruits.', allergens:['dairy'] },
+        { name: 'Yuzu Cheesecake', price: 9, desc: 'Almond sable, citrus peel.', allergens:['dairy','gluten','egg','nuts'] },
+        { name: 'Coconut Sago & Mango', price: 7, desc: 'Tropical tapioca pudding.' },
+        { name: 'Lychee Sorbet', price: 6, desc: 'Fragrant and bright.' },
+      ],
+      lunchSets: [
+        { name: 'Prix-Fixe (2 courses)', price: 24, desc: 'Weekdays 12:00–15:00.' },
+        { name: 'Prix-Fixe (3 courses)', price: 29, desc: 'Weekdays 12:00–15:00.' }
+      ],
+      offers: [
+        { title: 'Early Bird 2-Course £29', code: 'AMR-EARLY29', validUntil: '2025-11-30', desc: 'Mon–Thu 17:00–18:30. Selected items.', terms: 'Dine-in only. Excludes bank holidays.' },
+        { title: 'Champagne Wednesday 15% Off', code: 'AMR-BUBBLES', validUntil: '2026-01-31', desc: 'By the glass or bottle.', terms: 'House list only.' }
+      ],
+      gallery: [
+         'gallery%206.jpg', 'gallery7.jpg', 'gallery3.jpg',
+  'gallery6.webp','gallery2.jpg','gallery4.jpg','gallery10.jpg',
+  'gallery11.jpg','gallery12.jpg','gallery9.jpg',
+],
+      stories: [
+        { title: 'Year of the Dragon', date: 'Jan 29, 2025', img: 'Year of the Dragon.png', href: '#' },
+        { title: 'Celebrate Golden Week', date: 'Sep 25, 2024', img: 'Celebrate Golden.png', href: '#' },
+        { title: 'Dragon Boat Festival', date: 'Jun 5, 2024', img: 'Dragon Boat.png', href: '#' }
+      ],
+      accolades: [
+        { year: 2025, text: 'Michelin Plate, Michelin Guide' },
+        { year: 2024, text: 'Top 50, London Dining List' },
+        { year: 2023, text: 'Sommelier Award – Wine Excellence' },
+        { year: 2022, text: 'Three Rosettes, AA Rosette Awards' },
+        { year: 2021, text: 'Design Award – Interior Category' }
+      ]
+    };
+
+    // ===== HELPERS =====
+    const formatGBP = (v) => `£${Number(v).toLocaleString('en-GB',{ minimumFractionDigits:(v%1?2:0), maximumFractionDigits:2 })}`;
+    const badgeRow = (tags=[]) => {
+      const out=[]; if(tags?.includes('spicy')) out.push('<span class="badge-tag">Spicy</span>'); if(tags?.includes('vegan')) out.push('<span class="badge-tag">Vegan</span>'); if(tags?.includes('veg')) out.push('<span class="badge-tag">Vegetarian</span>'); if(tags?.includes('gf')) out.push('<span class="badge-tag">GF</span>'); return out.join(' ');
+    };
+    const allergensRow = (allergens=[]) => (allergens?.length? allergens.map(a=>`<span class="badge-allergen">${a}</span>`).join(' ') : '');
+
+    // London time helpers (so "Open now" is correct for 12:00 in London)
+    const weekdayToIdx = { Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6 };
+    function getLondonInfo(){
+      const now = new Date();
+      const fmt = new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/London', hour12:false, weekday:'short', hour:'2-digit', minute:'2-digit' });
+      const parts = Object.fromEntries(fmt.formatToParts(now).map(p=>[p.type,p.value]));
+      return { dayIdx: weekdayToIdx[parts.weekday], minutes: (+parts.hour)*60 + (+parts.minute) };
+    }
+    const toHHMM = (m) => `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+
+    // ===== RENDERERS =====
+    function renderMenuItem(item){
+      const div = document.createElement('div'); div.className = 'menu-item';
+      div.innerHTML = `
+        <div class="line"><div class="name">${item.name}</div><div class="leader"></div><div class="price">${formatGBP(item.price)}</div></div>
+        <div class="desc">${item.desc || ''}</div>
+        <div class="meta">${badgeRow(item.tags)} ${allergensRow(item.allergens)}</div>`;
+      return div;
+    }
+
+    function renderPromos(){
+      const row = document.getElementById('promosRow'); row.innerHTML='';
+      MENU_DATA.promos.forEach(p => {
+        const col = document.createElement('div'); col.className='col-md-6 col-lg-6';
+        col.innerHTML = `
+          <article class="promo" role="article">
+            <img src="${p.img}" alt="${p.title}" loading="lazy">
+            <span class="overlay"></span>
+            <div class="copy">
+              <h3 class="h4 mb-1">${p.title}</h3>
+              <p class="text-muted small mb-2">${p.copy}</p>
+              ${p.ctaId ? `<button class="btn btn-sm btn-brand" data-bs-toggle="modal" data-bs-target="#${p.ctaId}">${p.cta}</button>` : `<a class="btn btn-sm btn-outline-brand" href="${p.link||'#'}">${p.cta}</a>`}
+            </div>
+          </article>`;
+        row.appendChild(col);
+      })
+    }
+
+    function renderFood(filter='all'){
+      const wrap = document.getElementById('foodGroupsWrap'); wrap.innerHTML = '';
+      MENU_DATA.foodGroups.forEach(group => {
+        const groupItems = group.items.filter(i =>
+          filter==='all' ? true :
+          (filter==='spicy' ? i.tags?.includes('spicy') :
+           filter==='veg' ? i.tags?.includes('veg') :
+           filter==='gf' ? i.tags?.includes('gf') : true));
+        if(!groupItems.length) return;
+        const g = document.createElement('div'); g.className = 'group';
+        g.innerHTML = `<h3 class="group-title">${group.title}</h3><div class="items"></div>`;
+        const itemsEl = g.querySelector('.items');
+        groupItems.forEach(item => itemsEl.appendChild(renderMenuItem(item)));
+        wrap.appendChild(g);
+      });
+    }
+
+    function renderDrinks(){
+      const wrap = document.getElementById('drinksGroups'); wrap.innerHTML = '';
+      MENU_DATA.drinks.forEach(group => {
+        const g = document.createElement('div'); g.className = 'group';
+        g.innerHTML = `<h3 class="group-title">${group.category}</h3><div class="items"></div>`;
+        const itemsEl = g.querySelector('.items');
+        group.items.forEach(item => itemsEl.appendChild(renderMenuItem(item)));
+        wrap.appendChild(g);
+      });
+    }
+
+    function renderDesserts(){
+      const list = document.getElementById('dessertsList'); list.innerHTML = '';
+      MENU_DATA.desserts.forEach(item => list.appendChild(renderMenuItem(item)));
+    }
+
+    function renderLunch(){
+      const list = document.getElementById('lunchList'); list.innerHTML = '';
+      MENU_DATA.lunchSets.forEach(item => list.appendChild(renderMenuItem(item)));
+    }
+
+    function renderStories(){
+      const row = document.getElementById('storiesRow'); row.innerHTML='';
+      MENU_DATA.stories.forEach(s => {
+        const col = document.createElement('div'); col.className='col-md-4';
+        col.innerHTML = `
+          <article class="story-card h-100">
+            <img src="${s.img}" alt="${s.title}" loading="lazy">
+            <div class="p-3">
+              <div class="small text-muted">${s.date}</div>
+              <h3 class="h5 mt-1 mb-2">${s.title}</h3>
+              <a class="btn btn-sm btn-outline-brand" href="${s.href}">Read more</a>
+            </div>
+          </article>`;
+        row.appendChild(col);
+      })
+    }
+
+    function renderAccolades(){
+      const wrap = document.getElementById('accoladesWrap'); wrap.innerHTML='';
+      MENU_DATA.accolades.forEach(a => {
+        const div = document.createElement('div'); div.className='ac';
+        div.innerHTML = `<div class="fw-bold">${a.year}</div><div class="text-muted small">${a.text}</div>`;
+        wrap.appendChild(div);
+      })
+    }
+
+    function renderGallery(){
+      const grid = document.getElementById('galleryGrid'); grid.innerHTML='';
+      MENU_DATA.gallery.forEach(src => {
+        const a = document.createElement('a'); a.href = src; a.dataset.full = src; a.setAttribute('data-bs-toggle','modal'); a.setAttribute('data-bs-target','#lightbox');
+        const img = document.createElement('img'); img.loading='lazy'; img.src=src; img.alt='Amaravielr gallery image';
+        img.onerror=()=>{img.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%2216130f%22/%3E%3C/svg%3E'};
+        a.addEventListener('click', (e)=>{ document.getElementById('lightboxImg').src = a.dataset.full; });
+        a.appendChild(img); grid.appendChild(a);
+      });
+    }
+
+    // ===== PRINTABLE BUILDERS =====
+    function buildPrintableMenu(){
+      const wrap = document.createElement('div');
+      const groupsHTML = MENU_DATA.foodGroups.map(g=>`
+        <div class='group'>
+          <h2>${g.title}</h2>
+          ${g.items.map(i=>
+            `<div class='row'>
+               <div class='name'>${i.name}</div>
+               <div class='leader'></div>
+               <div class='price'>£${i.price}</div>
+             </div>
+             <div class='muted small mb'>${i.desc}${i.tags?.length?(' — <span class="tags">'+i.tags.join('</span> <span class="tags">')+'</span>'):''}${i.allergens?.length?(' <span class="tags">'+i.allergens.join('</span> <span class="tags">')+'</span>'):''}</div>`
+          ).join('')}
+        </div>`).join('');
+
+      const drinkHtml = MENU_DATA.drinks.map(g=>`
+        <div class='group'>
+          <h2>${g.category}</h2>
+          ${g.items.map(i=>
+            `<div class='row'>
+               <div class='name'>${i.name}</div>
+               <div class='leader'></div>
+               <div class='price'>£${i.price}</div>
+             </div>
+             <div class='muted small mb'>${i.desc}${i.allergens?.length?(' — <span class="tags">'+i.allergens.join('</span> <span class="tags">')+'</span>'):''}</div>`
+           ).join('')}
+        </div>`).join('');
+
+      const dessertsHtml = `
+        <div class='group'>
+          <h2>Desserts</h2>
+          <div class='grid'>
+            ${MENU_DATA.desserts.map(i=>
+              `<div class='cell'>
+                 <div class='row'><div class='name'>${i.name}</div><div class='leader'></div><div class='price'>£${i.price}</div></div>
+                 <div class='muted small'>${i.desc}${i.allergens?.length?(' <span class="tags">'+i.allergens.join('</span> <span class="tags">')+'</span>'):''}</div>
+               </div>`
+            ).join('')}
+          </div>
+        </div>`;
+
+      const lunchHtml = `
+        <div class='group'>
+          <h2>Lunch Prix-Fixe</h2>
+          <div class='grid'>
+            ${MENU_DATA.lunchSets.map(i=>
+              `<div class='cell'>
+                 <div class='row'><div class='name'>${i.name}</div><div class='leader'></div><div class='price'>£${i.price}</div></div>
+                 <div class='muted small'>${i.desc}</div>
+               </div>`
+            ).join('')}
+          </div>
+        </div>`;
+
+      wrap.innerHTML = `
+        <section id="pdfMenu" style="font-family:Inter,Arial,sans-serif;color:#000;background:#fff;box-sizing:border-box;width:190mm;min-height:50mm;padding:12mm;">
+          <style>
+            h1,h2{font-family:'Marcellus', 'Playfair Display', Georgia, serif;margin:.2em 0}
+            h1{font-size:28px}
+            h2{font-size:18px;margin-top:12px}
+            .group{margin:10mm 0 6mm; page-break-inside: avoid;}
+            .row{display:flex;align-items:baseline;gap:8px}
+            .row .name{font-weight:600}
+            .row .leader{flex:1;border-bottom:1px dotted #aaa;margin:0 8px}
+            .row .price{font-weight:700}
+            .muted{color:#333}
+            .small{font-size:11px}
+            .mb{margin-bottom:4mm}
+            .grid{display:grid;grid-template-columns:1fr 1fr;gap:6mm 18mm}
+            .cell{break-inside:avoid}
+            .tags{border:1px solid #999;border-radius:10px;padding:0 6px;font-size:10px;margin-left:4px}
+            @media print{#pdfMenu{width:auto;min-height:auto;padding:0}}
+          </style>
+          <h1>Amaravielr — Menu</h1>
+          <div class="muted small">Printed ${new Date().toLocaleDateString('en-GB')}</div>
+          ${groupsHTML}
+          ${dessertsHtml}
+          ${lunchHtml}
+          ${drinkHtml}
+          <hr>
+          <div class="muted small">All prices include VAT. A discretionary 12.5% service charge is added. Please inform us of allergies; we cannot guarantee the absence of traces.</div>
+        </section>`;
+      return wrap;
+    }
+
+    function buildPrintableOffers(){
+      const wrap = document.createElement('div');
+      wrap.innerHTML = `
+        <section id="pdfOffers" style="font-family:Inter,Arial,sans-serif;color:#000;background:#fff;box-sizing:border-box;width:190mm;padding:12mm;">
+          <h1 style="font-family:'Marcellus','Playfair Display',serif;font-size:28px;margin:.2em 0">Amaravielr — Seasonal Offers</h1>
+          ${MENU_DATA.offers.map(o=>`<h2 style='font-family:"Marcellus",serif;font-size:18px;margin-top:10px'>${o.title}</h2><div><strong>Code:</strong> ${o.code}</div><div>${o.desc}</div><div>Valid until ${new Date(o.validUntil).toLocaleDateString('en-GB')}</div><hr>`).join('')}
+        </section>`;
+      return wrap;
+    }
+
+    // ===== PDF helpers =====
+    async function downloadElAsPdf(el, filename){
+      const opt = {
+        margin: 10,
+        filename,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#ffffff', logging: false },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+      el.style.position='absolute'; el.style.left='-9999px'; el.style.top='-9999px'; el.style.visibility='hidden';
+      document.body.appendChild(el);
+      try{
+        if (document.fonts && document.fonts.ready) { await document.fonts.ready; }
+        await html2pdf().set(opt).from(el).save();
+      }catch(e){
+        console.error(e); alert('Unable to generate PDF in this browser. Try the Print button as a fallback.');
+      }finally{
+        el.remove();
+      }
+    }
+
+    // ===== FORMS & UX =====
+    function handleForms(){
+      const rf = document.getElementById('reserveForm');
+      rf.addEventListener('submit', (e) => {
+        e.preventDefault(); if(!rf.checkValidity()) { rf.classList.add('was-validated'); return; }
+        alert('Thanks! Your booking request has been received. We\'ll email you shortly.');
+        rf.reset(); rf.classList.remove('was-validated'); const modal = bootstrap.Modal.getInstance(document.getElementById('reserveModal')); modal?.hide();
+      });
+
+      const cf = document.getElementById('contactForm');
+      cf.addEventListener('submit', (e) => {
+        e.preventDefault(); if(!cf.checkValidity()) { cf.classList.add('was-validated'); return; }
+        alert('Thank you for your message! We\'ll get back soon.'); cf.reset(); cf.classList.remove('was-validated');
+      });
+
+      const nf = document.getElementById('newsletterForm');
+      nf.addEventListener('submit', (e) => {
+        e.preventDefault(); if(!nf.checkValidity()) { nf.classList.add('was-validated'); return; }
+        alert('Subscribed! Welcome to the list.'); nf.reset(); nf.classList.remove('was-validated');
+      });
+
+      document.getElementById('printMenu').addEventListener('click', () => window.print());
+
+      const attachPdf = (btnId, builder, filename) => {
+        const btn = document.getElementById(btnId); if(!btn) return;
+        btn.addEventListener('click', async () => {
+          const el = builder(); await downloadElAsPdf(el, filename);
+        });
+      };
+
+      attachPdf('downloadMenu', buildPrintableMenu, 'Amaravielr-Menu.pdf');
+      attachPdf('downloadMenuTop', buildPrintableMenu, 'Amaravielr-Menu.pdf');
+      attachPdf('downloadMenuHero', buildPrintableMenu, 'Amaravielr-Menu.pdf');
+      attachPdf('qaMenuPdf', buildPrintableMenu, 'Amaravielr-Menu.pdf');
+
+      attachPdf('downloadOffers', buildPrintableOffers, 'Amaravielr-Offers.pdf');
+      attachPdf('qaOffersPdf', buildPrintableOffers, 'Amaravielr-Offers.pdf');
+    }
+
+    // ===== HOURS BADGE (Europe/London accurate, auto-updates) =====
+    function updateHoursBadge(){
+      const schedule = {
+        1:[720,1350], // Mon 12:00–22:30
+        2:[720,1350], // Tue
+        3:[720,1350], // Wed
+        4:[720,1350], // Thu
+        5:[720,1410], // Fri 12:00–23:30
+        6:[720,1410], // Sat
+        0:[720,1290], // Sun 12:00–21:30
+      };
+      const openNow = document.getElementById('openNow');
+      const todayHours = document.getElementById('todayHours');
+
+      const { dayIdx, minutes } = getLondonInfo();
+      const hours = schedule[dayIdx];
+      if(!hours){ openNow.textContent='Closed today'; openNow.className='badge text-bg-secondary'; todayHours.textContent='—'; return; }
+
+      const [openM, closeM] = hours;
+      todayHours.textContent = `Today: ${toHHMM(openM)}–${toHHMM(closeM)} (London time)`;
+
+      if(minutes < openM){
+        openNow.textContent = 'Closed now';
+        openNow.className = 'badge text-bg-secondary';
+        todayHours.textContent += ` • Opens ${toHHMM(openM)}`;
+      }else if(minutes <= closeM){
+        openNow.textContent = 'Open now';
+        openNow.className = 'badge text-bg-success';
+      }else{
+        // find next opening day
+        let d=1, nextIdx=(dayIdx+1)%7;
+        while(!schedule[nextIdx]){ d++; nextIdx=(dayIdx+d)%7; }
+        const nextOpen = schedule[nextIdx][0];
+        const names = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+        openNow.textContent = 'Closed now';
+        openNow.className = 'badge text-bg-secondary';
+        todayHours.textContent += ` • Opens ${names[nextIdx]} ${toHHMM(nextOpen)}`;
+      }
+    }
+
+    // update hourly badge every minute so 12:00 flips to "Open now"
+    setInterval(updateHoursBadge, 60000);
+
+    // ===== LIVE MAP (Leaflet + OSM, no grayscale) =====
+    function initMap(){
+      if(!window.L) return;
+      const lat = 51.513, lng = -0.132;
+      const map = L.map('map', { scrollWheelZoom:false }).setView([lat, lng], 16);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 20,
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+      L.marker([lat,lng]).addTo(map)
+        .bindPopup('<strong>Amaravielr</strong><br>27 Amaravielr Street, London W1')
+        .openPopup();
+    }
+
+    // If the MOV can't play in the browser, fall back to poster image.
+    function robustHeroVideo(){
+      const v = document.getElementById('heroVideo');
+      v.addEventListener('error', () => { v.outerHTML = `<img class="bg" src="Our%20approach%20.jpg" alt="hero image">`; });
+      v.play().catch(()=>{ v.setAttribute('controls',''); });
+    }
+
+    // ===== SCROLL REVEAL =====
+    function setupReveal(){
+      const io = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} }); }, { threshold: .1 });
+      document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+    }
+
+    // ===== COOKIE TOAST =====
+    function setupCookies(){
+      const toastEl = document.getElementById('cookieToast');
+      const cookieSeen = localStorage.getItem('amr_cookie_ok');
+      const toast = new bootstrap.Toast(toastEl, { delay: 10000 }); if(!cookieSeen){ toast.show(); }
+      toastEl.addEventListener('hidden.bs.toast', () => localStorage.setItem('amr_cookie_ok','1'));
+    }
+
+    // ===== OFFERS (optional section support) =====
+    function renderOffers(){
+      const row = document.getElementById('offersRow'); if(!row) return; row.innerHTML='';
+      const now = new Date();
+      MENU_DATA.offers.filter(o => new Date(o.validUntil) >= now).forEach(o => {
+        const col = document.createElement('div'); col.className='col-md-6 col-lg-4';
+        col.innerHTML = `
+          <div class="card offer-card h-100 shadow-soft" role="button" tabindex="0" aria-label="Offer ${o.title}" data-code="${o.code}">
+            <div class="card-body">
+              <h5 class="card-title">${o.title}</h5>
+              <div class="text-warning fw-semibold small"><code>${o.code}</code></div>
+              <p class="text-muted mb-1">${o.desc}</p>
+              <div class="small text-muted">Valid until ${new Date(o.validUntil).toLocaleDateString('en-GB')}</div>
+              <hr class="divider"><div class="small text-secondary">${o.terms}</div>
+            </div>
+          </div>`;
+        row.appendChild(col);
+      });
+      row?.querySelectorAll('[data-code]')?.forEach(card => {
+        card.addEventListener('click', () => {
+          const code = card.getAttribute('data-code');
+          navigator.clipboard?.writeText(code);
+          const hint = document.getElementById('offerHint'); if(hint){ hint.textContent = `Copied ${code} ✔`; setTimeout(() => hint.textContent = 'Tap a card to copy code', 1500); }
+        });
+      });
+    }
+
+    // ===== INIT =====
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      renderPromos(); renderFood(); renderDrinks(); renderDesserts(); renderLunch(); renderStories(); renderAccolades(); renderGallery(); renderOffers();
+      handleForms(); updateHoursBadge(); setupReveal(); setupCookies(); robustHeroVideo(); initMap();
+
+      document.getElementById('toggleAllergens').addEventListener('change', (e)=>{ document.body.classList.toggle('show-allergens', e.target.checked); });
+
+      document.querySelectorAll('#foodFilters [data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#foodFilters .btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active'); renderFood(btn.dataset.filter);
+        });
+      });
+
+      document.querySelectorAll('.navbar .nav-link').forEach(link => link.addEventListener('click', () => {
+        const nav = document.getElementById('mainNav'); if(nav.classList.contains('show')) new bootstrap.Collapse(nav).hide();
+      }));
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

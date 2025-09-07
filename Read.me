@@ -1,0 +1,70 @@
+# Amaravielr — Portfolio Website (README)
+
+A single‑page, polished restaurant site showcasing contemporary Cantonese dining. This README helps reviewers, employers, and collaborators understand the project, how to run it, and how to customize content.
+
+
+## Quick look (TL;DR)
+
+* **Stack:** HTML5, CSS (custom + Bootstrap 5.3), JS (vanilla), Leaflet (live map), html2pdf.js (client‑side PDFs).
+* **No build tools required.** Open `index.html` in a browser (or run any simple static server).
+* **Data‑driven UI:** Menu, promos, stories, accolades, and gallery are rendered from a single `MENU_DATA` object.
+* **Live map:** Leaflet + OpenStreetMap tiles (full‑color, scroll‑wheel disabled).
+* **Realistic hours:** “Open now” badge uses the **Europe/London** timezone and updates every minute.
+
+
+## Highlights
+
+* **Hero video + graceful fallback**: If the MOV fails to autoplay, it falls back to a poster image.
+* **Hakkasan‑style promos**: Image tiles with hover zoom and gradient overlays.
+* **Structured menus**: Accessible, two‑column layout; tag badges (spicy/veg/gf) + optional allergen chips.
+* **PDF export**: Menu & offers can be exported to A4 PDF via **html2pdf.js** (no server needed).
+* **Gallery with lightbox**: Lazy‑loaded images; invalid image paths are hidden cleanly.
+* **Leaflet map**: Realistic (non‑grayscale) base layer, marker + popup.
+* **Subtle UX touches**: Scroll‑reveal, cookie toast, responsive navbar behavior.
+
+
+## Tech & libraries
+
+* **Bootstrap 5.3.3** + **Bootstrap Icons** for layout/components.
+* **Google Fonts:** Inter, Marcellus, Playfair Display.
+* **Leaflet 1.9.x** for the interactive map with **OpenStreetMap** tiles.
+* **html2pdf.js** for client‑side PDF generation.
+* **No jQuery or build step.**
+
+
+## Running locally
+
+Because assets use relative paths, you can simply open `index.html`. For the best experience (CORS safety for fonts/video), use a tiny static server:
+
+**Option A (Node):**
+
+```bash
+npx serve .
+# or
+npx http-server -p 8080
+```
+
+**Option B (Python):**
+
+```bash
+python3 -m http.server 8080
+```
+
+Then open `http://localhost:8080`.
+
+
+## Structure
+
+
+/
+├─ index.html          # Main single-page app
+├─ README.md           # This file
+
+
+## Live map (Leaflet)
+
+* Map container: `#map` with class `leaflet-map` (height handled via CSS).
+* Initialization: `initMap()` uses London coordinates `51.513, -0.132` and zoom `16`.
+* To change location, update `lat`, `lng`, and optionally the popup text.
+* Base tiles: `https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png` (full color).
+
